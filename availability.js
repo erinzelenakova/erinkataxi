@@ -14,17 +14,17 @@ const availabilityData = {
 
     longTerm: [
         {
-            date: "25. 11. – 29. 11. 2026",
+            date: "23. 12. – 26 12. 2026",
             time: "",
             icon: "🌴",
     
-            startDate: "2026-11-25",
-            endDate: "2026-11-29",
+            startDate: "2026-12-23",
+            endDate: "2026-12-26",
     
             text_sk: "V tomto termíne budem na dovolenke.",
             text_en: "I will be on holiday during this period.",
     
-            nextAvailableDate: "30. 11. 2026",
+            nextAvailableDate: "27. 12. 2026",
             nextAvailableTime: "03:00"
         }
     ]
