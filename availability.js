@@ -14,7 +14,7 @@ const availabilityData = {
 
     longTerm: [
         {
-            date: "23. 12. – 26 12. 2026",
+            date: "23. 12. – 26.12. 2026",
             time: "",
             icon: "🌴",
     
