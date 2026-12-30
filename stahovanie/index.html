@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="sk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preprava nákladu a sťahovanie v Košiciach | Erinka Transport</title>
+<meta name="description" content="Dovoz nábytku a spotrebičov, preprava s prívesným vozíkom a pomoc pri sťahovaní v Košiciach aj po celom Slovensku. Cenu si dohodneme vopred.">
+<link rel="canonical" href="https://www.erinkataxi.sk/stahovanie/">
+<link rel="alternate" hreflang="sk" href="https://www.erinkataxi.sk/stahovanie/">
+<link rel="alternate" hreflang="en" href="https://www.erinkataxi.sk/en/moving/">
+<link rel="alternate" hreflang="x-default" href="https://www.erinkataxi.sk/stahovanie/">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../services.css?v=3.2.0-20261230.5">
+<link rel="stylesheet" href="../stahovanie/transport.css?v=3.2.0-20261230.3">
+<script defer src="../availability.js?v=3.2.0-20261230.1"></script>
+<script defer src="../stahovanie/transport.js?v=3.2.0-20261230.1"></script>
+</head><body>
+<header><strong>Erinka Transport</strong><a href="../en/moving/" data-local-index>EN</a>
+<p>Šetrná preprava • Pomoc pri sťahovaní</p>
+<p>V Košiciach a okolí za vopred dohodnutú cenu</p>
+</header>
+<nav class="service-nav" aria-label="Služby">
+        <a href="../" data-local-index><img src="../taxi-nav.webp" alt="" width="640" height="518"><span>Taxi a transfery</span></a>
+        <a href="./" data-local-index aria-current="page" aria-describedby="service-image-info"><img src="../transport-nav.webp" alt="" width="640" height="427"><span>Preprava a sťahovanie</span></a>
+    </nav>
+<script>
+    // Static hosting uses directory URLs. A local file preview needs explicit filenames.
+    if (location.protocol === 'file:') {
+        document.querySelectorAll('header a[data-local-index], .service-nav a[data-local-index]').forEach(function (link) {
+            link.setAttribute('href', link.getAttribute('href') + 'index.html');
+        });
+    }
+</script>
+    <span id="service-image-info" hidden>Ilustračná fotografia s prívesom</span>
+<main><h1>Preprava nákladu a sťahovanie v Košiciach</h1>
+<p>Rada vám priveziem nábytok z predajne či spotrebič kúpený cez bazár. Ak sa sťahujete, vaše veci preveziem autom s prívesným vozíkom a podľa potreby vám pomôžem aj s nakládkou a vykládkou.</p>
+<h2>Ako sa dohodneme na cene</h2>
+<p>Napíšte mi, čo potrebujete odviezť, odkiaľ a kam. Cena závisí od dĺžky trasy, rozmerov a hmotnosti nákladu aj od toho, koľko času zaberie prevoz a pomoc pri sťahovaní. Ešte pred potvrdením objednávky vám pošlem celkovú cenu v eurách a rozpis služieb, ktoré sú v nej zahrnuté.</p>
+<p>Ak sa veci na vozík nezmestia, preverím dostupnosť dodávky s celkovou hmotnosťou do 3,5 t a pošlem vám samostatnú ponuku vrátane prenájmu. Prípadné práce navyše aj ich cenu si vždy dohodneme vopred.</p>
+<div class="actions"><a class="btn" href="#request">Požiadať o cenu</a><a class="btn alt" href="tel:+421914208898">+421 914 208 898</a></div>
+<details><summary>Sťahovanie, balenie a vynáška</summary>
+<p>Dohodneme sa, či potrebujete len prevoz, alebo aj pomoc s balením, znášaním a vynášaním. Pri ťažkých kusoch mi napíšte, koľko ľudí môže pomôcť, či máte výťah a kde sa dá zaparkovať.</p></details>
+<details><summary>Máte vlastný príves?</summary>
+<p>Po dohode potiahnem aj váš príves. Limit auta je 730 kg pre nebrzdený a 1 300 kg pre brzdený príves vrátane nákladu. Celá súprava môže vážiť najviac 3 322 kg. Pred potvrdením skontrolujem parametre konkrétneho prívesu.</p></details>
+<section class="docs" aria-labelledby="docs-title">
+<h2 id="docs-title">Podmienky a tlačivá</h2>
+<p>Dokumenty si môžete uložiť alebo vytlačiť na A4. Pri väčšom počte vecí použite k prepravnému listu súpis zásielky. Vytlačte si ho podľa potreby aj viackrát.</p>
+<a href="./Erinka-Prepravny-poriadok.pdf">Prepravný a reklamačný poriadok <span>PDF · 3 strany</span></a>
+<a href="./Erinka-Cenove-podmienky.pdf">Cenové podmienky <span>PDF · 1 strana</span></a>
+<a href="./Erinka-Prepravny-list.pdf">Prepravný list <span>PDF · 1 strana</span></a>
+<a href="./Erinka-Supis-zasielky.pdf">Súpis zásielky · príloha k listu <span>PDF · 1 strana</span></a>
+</section>
+<form id="request" autocomplete="off">
+<h2>Nezáväzný dopyt</h2>
+<p>Overte si termín a skontrolujte pripravenú SMS. SMS ani e-mail vás k ničomu nezaväzujú. Objednávka vznikne až po vašom výslovnom prijatí ponuky s cenou, rozsahom služby a termínom.</p>
+<label>Čo potrebujete?<select id="service"><option value="0">Dovoz po nákupe</option><option value="1">Sťahovanie</option><option value="2">Preprava väčšieho nákladu</option><option value="3">Ťahanie môjho prívesu</option></select></label>
+<label>Spôsob prepravy<select id="vehicle"><option value="0">Auto s vozíkom</option><option value="1">Vlastný nebrzdený príves</option><option value="2">Vlastný brzdený príves</option><option value="3">Prenajatá dodávka – osobitná cena</option><option value="4">Potrebujem poradiť</option></select></label>
+<label id="weightLabel" hidden>Hmotnosť prívesu s nákladom (kg)<input id="weight" type="number" min="1" inputmode="numeric"></label>
+<div class="pair"><label>Odkiaľ<input id="origin" maxlength="100" required></label><label>Kam<input id="dest" maxlength="100" required></label></div>
+<label>Náklad, rozmery a odhad hmotnosti<textarea id="cargo" maxlength="280" rows="3" required placeholder="Napr. komoda 120 × 80 × 45 cm, asi 40 kg"></textarea></label>
+<fieldset><legend>Potrebujem pomoc pri</legend><label><input id="load" type="checkbox">nakládke</label><label><input id="unload" type="checkbox">vykládke</label><label><input id="carry" type="checkbox">prenášaní v budove</label><label><input id="pack" type="checkbox">balení</label></fieldset>
+<fieldset id="extras" hidden><legend>Po sťahovaní</legend><label><input type="checkbox" id="clean">Chcem aj samostatnú ponuku na upratanie</label></fieldset>
+<label>Poznámka (poschodie, výťah, parkovanie)<input id="notes" maxlength="160"></label>
+<div class="pair"><label>Dátum<input id="day" type="date" required></label><label>Začiatok (čas v Košiciach)<input id="clock" type="time" required></label></div>
+<label>Odhad trvania vrátane nakládky a vykládky<select id="hours"><option value="1" >1 h</option><option value="2" selected>2 h</option><option value="3" >3 h</option><option value="4" >4 h</option><option value="5" >5 h</option><option value="6" >6 h</option><option value="7" >7 h</option><option value="8" >8 h</option><option value="9" >9 h</option><option value="10" >10 h</option><option value="11" >11 h</option><option value="12" >12 h</option></select></label>
+<p><small>Na overenie termínu sa načítajú obsadené časy. Adresy a opis nákladu ostanú vo formulári, kým neotvoríte vlastnú aplikáciu na správy alebo e-mail. Do dopytu nedávajte čísla dokladov.</small></p>
+<button id="check">Skontrolovať dostupnosť</button>
+<div id="status" role="status"></div>
+<div id="result" hidden><label>Náhľad SMS<textarea id="preview" rows="9" readonly></textarea></label>
+<div class="actions"><a class="btn" id="sms">Otvoriť SMS</a><a class="btn alt" id="email">Otvoriť e-mail</a></div>
+<small>Správu odošlete vo svojej aplikácii. Ak sa text neprenesie, skopírujte ho z náhľadu.</small></div>
+</form></main>
+<footer><a href="mailto:erinkataxi@gmail.com">erinkataxi@gmail.com</a><br>Ing. Erin Zeleňáková - ERINKA · IČO 57063532<br>Rastislavova 746/1, 040 01 Košice-Juh<br>Okresný úrad Košice, živnostenský register 820-109721<br>DIČ 1125380663 · IČ DPH SK1125380663<br><a href="mailto:erinkataxi@gmail.com?subject=Erinka%20Transport">Kontakt a reklamácie</a> · <a href="https://www.soi.sk/alternativne-riesenie-spotrebitelskych-sporov">Riešenie sporov (SOI)</a><br><small class="site-build">v3.2.0 • build 2026-12-30.5</small></footer></body></html>

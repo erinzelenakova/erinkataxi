@@ -1420,6 +1420,7 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="services.css?v=3.2.0-20261230.5">
 </head>
 
 <body>
@@ -1431,13 +1432,26 @@
     </header> -->
     <header>
         <div class="lang-switch">
-        <a href="/en/" title="English version">EN</a>
+        <a href="en/" data-local-index title="English version">EN</a>
         </div>
 
         <h1>Erinka Taxi</h1>
         <p>Bezpečná jazda • Vhodné pre ženy, deti aj seniorov • Všetci &#127752; sú vítaní</p>
         <p>Plánované jazdy v Košiciach a okolí za vopred dohodnutú cenu</p>
     </header>
+    <nav class="service-nav" aria-label="Služby">
+        <a href="./" data-local-index aria-current="page"><img src="taxi-nav.webp" alt="" width="640" height="518"><span>Taxi a transfery</span></a>
+        <a href="stahovanie/" data-local-index aria-describedby="service-image-info"><img src="transport-nav.webp" alt="" width="640" height="427"><span>Preprava a sťahovanie</span></a>
+    </nav>
+<script>
+    // Static hosting uses directory URLs. A local file preview needs explicit filenames.
+    if (location.protocol === 'file:') {
+        document.querySelectorAll('header a[data-local-index], .service-nav a[data-local-index]').forEach(function (link) {
+            link.setAttribute('href', link.getAttribute('href') + 'index.html');
+        });
+    }
+</script>
+    <span id="service-image-info" hidden>Ilustračná fotografia s prívesom</span>
     <main>
         <!-- Kontakty a boxy -->
         <section class="contacts-orders section">
@@ -1761,7 +1775,7 @@
 
     <footer>
         <p>© 2025-2026 Erinka Taxi</p>
-        <span class="site-build" aria-label="Site version v3.1.2 • build 2026-09-14.1">v3.1.2 • build 2026-09-14.1</span>
+        <span class="site-build" aria-label="Site version v3.2.0 • build 2026-12-30.5">v3.2.0 • build 2026-12-30.5</span>
     </footer>
 
     <div id="booking-check-panel" class="booking-check-panel" hidden>
@@ -1961,10 +1975,10 @@
             }
         }
     </script>
-    <script src="availability.js?v=3.1.2-20260914.1"></script>
-    <script src="booking-check.js?v=3.1.2-20260914.1"></script>
-    <script src="status.js?v=3.1.2-20260914.1"></script>    
-    <script src="reviews.js?v=3.1.2-20260914.1"></script>
+    <script src="availability.js?v=3.2.0-20261230.1"></script>
+    <script src="booking-check.js?v=3.2.0-20261230.1"></script>
+    <script src="status.js?v=3.2.0-20261230.1"></script>    
+    <script src="reviews.js?v=3.2.0-20261230.1"></script>
 
     <script>
         (function () {
