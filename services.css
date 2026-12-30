@@ -1,0 +1,61 @@
+/* Shared service links. Each photo and its caption form a single focusable link. */
+.service-nav {
+  width:calc(100% - 24px);
+  max-width:600px;
+  margin:16px auto 0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(8px,2vw,14px);
+  font:600 clamp(14px,3.8vw,16px)/1.25 Arial,sans-serif;
+}
+.service-nav a {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  overflow:hidden;
+  border:1px solid #d5a5a6;
+  border-radius:12px;
+  color:#903f43;
+  background:#fffafa;
+  text-decoration:none;
+  text-align:center;
+}
+.service-nav img {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1.55;
+  object-fit:cover;
+  object-position:50% 50%;
+  border-radius:0;
+  margin:0;
+}
+.service-nav a:first-child img {object-position:50% 25%}
+.service-nav span {
+  flex:auto;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:10px 6px;
+  min-height:44px;
+  box-sizing:border-box;
+  text-wrap:balance;
+}
+.service-nav a[aria-current="page"] {color:white;background:#a44c50;border-color:#a44c50}
+.service-nav a:hover,.service-nav a:focus-visible {border-color:#903f43;text-decoration:underline;text-underline-offset:3px}
+.service-nav a:focus-visible {outline:3px solid #315f85;outline-offset:3px}
+@media print {.service-nav{display:none}}
+
+/* Only soften the alternative service photo. Keep labels and touch targets intact. */
+.service-nav a:not([aria-current="page"]) img {
+  filter: grayscale(65%) brightness(92%);
+  opacity: .84;
+}
+@media (hover: hover) and (pointer: fine) {
+  .service-nav a:not([aria-current="page"]):hover img {filter:none;opacity:1}
+}
+.service-nav a:not([aria-current="page"]):focus-visible img,
+.service-nav a:not([aria-current="page"]):active img {filter:none;opacity:1}
+@media (prefers-reduced-motion: no-preference) {
+  .service-nav img {transition:filter .2s ease, opacity .2s ease}
+}

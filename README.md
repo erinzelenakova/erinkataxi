@@ -1,6 +1,8 @@
-# Erinka Taxi
+# Erinka Taxi & Erinka Transport
 
 Official website of **Erinka Taxi**, a pre-booked taxi service in Košice and surrounding areas.
+
+**Erinka Transport** offers furniture and appliance delivery, transport of bulky items, help with moving and towing of customers' trailers. The service covers Košice and the surrounding area, with longer trips within Slovakia by arrangement.
 
 Primary website: **https://www.erinkataxi.sk/**  
 Additional domains: **https://www.taxierinka.sk/** and **https://www.erinkataxi.eu/**
@@ -11,7 +13,7 @@ The project is intentionally lightweight and static. It uses HTML5, embedded CSS
 
 ```text
 /
-├── index.html              # Slovak version
+├── index.html              # Erinka Taxi – Slovak
 ├── availability.js         # Shared SK/EN availability renderer + Google Calendar availability
 ├── booking-check.js        # Non-binding SMS ride request + availability conflict pre-check
 ├── status.js               # Live driver status renderer
@@ -21,20 +23,51 @@ The project is intentionally lightweight and static. It uses HTML5, embedded CSS
 ├── IMG_8532.jpeg           # Original profile photo / fallback
 ├── IMG_8532-800.webp       # Optimized profile photo for smaller screens
 ├── IMG_8532-1200.webp      # Optimized profile photo for larger screens
+├── services.css            # Shared Taxi / Transport navigation
+├── taxi-nav.webp           # Taxi navigation photo
+├── transport-nav.webp      # Transport navigation photo
+├── erinka-taxi.vcf         # Shared SK/EN Taxi contact card
+├── erinka-taxi-logo.png    # Erinka Taxi branding
+├── stahovanie/
+│   ├── index.html          # Erinka Transport – Slovak
+│   ├── transport.css       # Shared SK/EN Transport layout
+│   ├── transport.js        # Calendar check, SMS and email enquiries
+│   ├── transport.webp      # Illustrative trailer photo
+│   ├── Erinka-Prepravny-poriadok.pdf
+│   ├── Erinka-Cenove-podmienky.pdf
+│   ├── Erinka-Prepravny-list.pdf
+│   └── Erinka-Supis-zasielky.pdf
 ├── sitemap.xml
 ├── robots.txt
 ├── CNAME
 ├── README.md
 └── en/
-    ├── index.html          # English version
+    ├── index.html          # Erinka Taxi – English
+    ├── moving/
+    │   └── index.html      # Erinka Transport – English
     └── cennik-en.pdf       # English downloadable price list
 ```
 
 ## Page layout
 
+### Service selection
+
+Erinka Taxi remains the default landing page. Each service has a Slovak and an English page.
+
+| Service | Slovak | English |
+| --- | --- | --- |
+| Erinka Taxi | [`/`](index.html) | [`/en/`](en/index.html) |
+| Erinka Transport | [`/stahovanie/`](stahovanie/index.html) | [`/en/moving/`](en/moving/index.html) |
+
+The two photos appear directly below the header. Each photo and its caption form one keyboard-accessible link. Choosing another service preserves the language. Switching languages keeps the visitor on the same service.
+
+The current link uses `aria-current="page"` and a full-colour photo. Only the other photo is muted. Both captions stay fully visible. Hover, keyboard focus and press restore the original colours.
+
+### Erinka Taxi
+
 Both language versions follow the same general structure:
 
-1. Header and language switch
+1. Header and language switch with photo navigation directly below
 2. Ride / airport-transfer reservation
 3. Standard operating hours
 4. Live driver / booking status
@@ -56,7 +89,25 @@ Both language versions follow the same general structure:
 
 The booking area is deliberately compact: standard operating hours are shown only in the dedicated booking-hours box, while the two-column booking box contains **How to book** and **Included in the ride**. Payment methods are displayed below both columns.
 
+### Erinka Transport
+
+The Transport pages share a layout and enquiry form in both languages.
+
+1. Header, language switch and two-line introduction
+2. Taxi / Transport photo navigation
+3. Furniture delivery, bulky items and moving assistance
+4. Direct links to request a quote or call the driver
+5. Pricing, trailer transport and the rental van option
+6. Expandable details about packing, carrying and towing a customer's trailer
+7. Terms, pricing and printable consignment forms
+8. Transport enquiry with calendar check, message preview and SMS / email actions
+9. Business details, contact information and build identifier
+
+The Slovak header reads *Šetrná preprava • Pomoc pri sťahovaní* and *V Košiciach a okolí za vopred dohodnutú cenu*. The service description covers longer trips within Slovakia.
+
 ## Responsive layout
+
+### Erinka Taxi
 
 The page uses a mobile-friendly single-column width (`max-width: 600px`). At smaller viewport widths:
 
@@ -70,6 +121,12 @@ The page uses a mobile-friendly single-column width (`max-width: 600px`). At sma
 - the quick SMS request panel opens as a compact mobile-friendly overlay,
 - passenger counts use select controls instead of numeric text inputs, avoiding unnecessary mobile keyboards,
 - booking fields use mobile-safe input sizing to prevent iOS focus zoom and horizontal scrolling.
+
+### Service navigation and Transport layout
+
+The service selector uses two equal columns up to 600 px wide in total. The inactive photo uses 65% greyscale, 92% brightness and 84% opacity. The 200 ms colour transition respects reduced-motion preferences.
+
+Transport uses a 700 px maximum width for its main content and footer. Balanced headings, paragraph spacing and non-breaking spaces keep short Slovak prepositions with the following word. Automatic hyphenation is disabled in headings and paragraphs.
 
 ## Live driver status
 
@@ -96,7 +153,7 @@ Legacy `online` and `busy` status values remain supported by the backend for com
 
 ## Availability system
 
-Availability is split into two independent layers:
+Taxi availability uses three sources. Transport checks only the first one.
 
 - **short-term busy availability** — loaded automatically from the main Google Calendar,
 - **private extra availability** — loaded from a separate Google Calendar and used only by the booking checker,
@@ -240,6 +297,20 @@ const availabilityData = {
 };
 ```
 
+### Transport calendar check
+
+Both Transport pages load `availability.js` for the shared `AVAILABILITY_API` endpoint. The separate `stahovanie/transport.js` script checks the full period from the requested start through the estimated end, including loading and unloading.
+
+| Result | Calendar check | Customer action |
+| --- | --- | --- |
+| `clear` | No overlap with a main-calendar `busy` interval | Request confirmation of the time, vehicle and price |
+| `busy` | An existing booking overlaps the requested period | Change the time or ask for an alternative |
+| `manual` | The end exceeds the 31-day window, the response is invalid or the request fails or times out after nine seconds | Ask the driver to check availability personally |
+
+A booking ending exactly when the job starts, or starting exactly when it ends, does not overlap. The driver allows for preparation and travel when reserving the agreed job.
+
+Taxi status, usual ride hours, `extraAvailable` and manual `longTerm` closures do not control Transport. To block a holiday or break for both services, mark it as busy in the main Google Calendar.
+
 ## Quick SMS ride request
 
 `booking-check.js` provides a lightweight ride-request workflow without turning the website into a full booking system.
@@ -308,6 +379,32 @@ A request is therefore not considered a confirmed reservation until availability
 
 The generated SMS starts with the universal marker `[ERINKA TAXI / REQUEST]` and includes a status flag so website-generated requests are easy to recognize and search in the messaging app.
 
+## Transport enquiry by SMS or email
+
+The Transport form handles goods and moving requests separately from the Taxi passenger form. Both languages use `stahovanie/transport.js`.
+
+### Service and vehicle selection
+
+- Choose delivery after purchase, moving, bulky items or towing a customer's trailer.
+- Choose a car with trailer, a customer's braked or unbraked trailer, a rental van or help selecting the vehicle.
+- Selecting towing restricts the vehicle choices to the customer's own trailer and requires the loaded trailer weight.
+- Select help with loading, unloading, carrying and packing independently. Moving requests can also include a separate cleaning quote.
+
+### Route and timing
+
+Pickup, destination and a description of the load are required. The customer selects the start date and time and estimates the total duration from 1 to 12 hours. The default is two hours. Additional notes are optional.
+
+The form interprets dates in `Europe/Bratislava` and rejects past times, nonexistent times and ambiguous times during daylight-saving changes. Editing the form clears the previous result and message links so an earlier calendar response cannot overwrite a newer request.
+
+### Message preview and confirmation
+
+After the calendar check, the customer can review the message and open it in the SMS or email application. The first line identifies the service and language.
+
+- Slovak — `ERINKA TRANSPORT – DOPYT`
+- English — `ERINKA TRANSPORT – REQUEST`
+
+The draft includes the route, load, vehicle, time, duration and selected help. A conflict changes the closing request to ask for an alternative time. The customer sends the message from their own application. The driver confirms the vehicle, timing and price directly and records the agreed job in the shared calendar.
+
 ## Customer reviews
 
 Selected customer reviews are maintained separately in `reviews.js`.
@@ -315,6 +412,8 @@ Selected customer reviews are maintained separately in `reviews.js`.
 The review data is rendered dynamically on the website, keeping review content separate from the main HTML structure and making future updates easier.
 
 ## Pricing model
+
+### Erinka Taxi
 
 Erinka Taxi uses **pre-agreed pricing** and does not use a taximeter.
 
@@ -334,7 +433,15 @@ The final price is communicated to the customer before the ride and the ride tak
 
 Fixed surcharge zones are no longer used in the public price presentation.
 
+### Erinka Transport
+
+The driver quotes each job individually based on the route, load dimensions and weight, estimated duration and requested help. Standard transport uses a car and trailer. A rental van with a gross vehicle weight of up to 3.5 t is quoted separately, including the cost of hire.
+
+The customer agrees to the total price before the job. Additional work and any price changes require prior agreement. Cleaning after a move is quoted separately.
+
 ## Price lists and transport regulations
+
+### Erinka Taxi
 
 The website provides downloadable documents for customers:
 
@@ -345,6 +452,19 @@ The website provides downloadable documents for customers:
 The HTML price presentation and downloadable price lists are maintained together so that published pricing information remains consistent.
 
 The current revised price-list model is valid from **10 September 2026**.
+
+### Erinka Transport
+
+Both language versions link to four printable A4 documents in Slovak.
+
+| Document | Pages | Purpose |
+| --- | ---: | --- |
+| [Prepravný a reklamačný poriadok](stahovanie/Erinka-Prepravny-poriadok.pdf) | 3 | Terms of carriage and complaints procedure |
+| [Cenové podmienky](stahovanie/Erinka-Cenove-podmienky.pdf) | 1 | Pricing and agreed additional services |
+| [Prepravný list](stahovanie/Erinka-Prepravny-list.pdf) | 1 | Consignment details for an individual job |
+| [Súpis zásielky](stahovanie/Erinka-Supis-zasielky.pdf) | 1 | Additional inventory sheet attached to the consignment note |
+
+For larger moves, use as many inventory sheets as needed to record boxes and individual items. Only blank forms belong in the public repository.
 
 ## Payments
 
@@ -387,7 +507,20 @@ For each child in the request, the form dynamically creates a separate equipment
 
 Current onboard equipment capacity is **1× child seat 9–36 kg and 1× booster seat 22–36 kg**. The child seat and booster are treated as limited onboard resources: once selected for one child, the same item is disabled for the other children in that request. The no-seat and own-infant-carrier options are not quantity-limited.
 
+## Transport equipment and trailer limits
+
+The weight field applies to the customer's trailer and includes both the trailer and its contents.
+
+| Trailer | Maximum loaded weight accepted by the form |
+| --- | ---: |
+| Unbraked | 730 kg |
+| Braked | 1,300 kg |
+
+The website also lists a combined vehicle limit of 3,322 kg. The driver checks the actual trailer specifications and combined weight before confirming a request. The 3.5 t figure for a hired van refers to gross vehicle weight, not payload.
+
 ## SEO and language versions
+
+### Erinka Taxi
 
 The Slovak page is canonical at `https://www.erinkataxi.sk/` and the English page at `https://www.erinkataxi.sk/en/`.
 
@@ -395,7 +528,15 @@ Both pages define `hreflang` links for `sk`, `en` and `x-default`.
 
 Both pages include `TaxiService` structured data.
 
-`sitemap.xml` contains both language URLs and `robots.txt` allows crawling and points search engines to the sitemap.
+### Erinka Transport
+
+The Slovak canonical URL is `https://www.erinkataxi.sk/stahovanie/` and the English canonical URL is `https://www.erinkataxi.sk/en/moving/`. Both pages reference each other through `hreflang`, with the Slovak Transport page as `x-default`.
+
+### Sitemap and navigation
+
+`sitemap.xml` contains all four service and language URLs. The original Taxi URLs are unchanged. `robots.txt` allows crawling and points search engines to the sitemap.
+
+Hosted navigation uses directory URLs. When opening the site directly from disk, the navigation script resolves local directory links to `index.html`.
 
 ## Technology stack
 
@@ -403,6 +544,7 @@ Both pages include `TaxiService` structured data.
 
 - HTML5
 - embedded CSS
+- shared service navigation in `services.css` and Transport styles in `stahovanie/transport.css`
 - vanilla JavaScript
 - GitHub Pages
 
@@ -426,6 +568,8 @@ The calendar integration exposes only availability intervals required for custom
 
 The SMS request form is client-side and does not create a customer account or store booking data on the website.
 
+Transport prepares its SMS and email drafts on the customer's device. The availability check requests calendar intervals without submitting the customer's route, cargo description or notes.
+
 ## Versioning
 
 Stable website versions are marked using GitHub release tags. Earlier development milestones are documented using their corresponding Git commits.
@@ -440,8 +584,11 @@ Stable website versions are marked using GitHub release tags. Earlier developmen
 | `v2.8.0` | Extended live status system with separate available, driving, booking and offline states |
 | `v3.0.0` | Google Calendar powered short-term availability, Cloudflare Worker calendar API integration, automatic booked-slot rendering and compact availability layout |
 | `v3.1.0` | Quick SMS ride request, usual-hours + private extra-availability pre-check, sticky contact controls, timezone-safe booking logic and flexible route-based pricing |
+| `v3.1.1` | Save & Share, vCard, branding and responsive contact layout |
+| `v3.1.2` | Booking validation, live status, availability freshness, image performance and accessibility |
+| `v3.2.0` | Erinka Transport, bilingual service navigation, calendar checks, SMS and email enquiries, printable documents and sitemap |
 
-The current stable release is **v3.1.0**.
+The **v3.1.0** milestone marked the stable Taxi SMS workflow. The **v3.2.0** update adds Transport alongside the existing Taxi service.
 
 ### Historical milestones
 
@@ -555,7 +702,7 @@ The content and source code of this project may not be copied, modified, redistr
 
 ## Ownership
 
-The website and the Erinka Taxi project are owned and maintained by **Erin Zeleňáková**.
+The website and both services, Erinka Taxi and Erinka Transport, are owned and maintained by **Erin Zeleňáková**.
 
 ## Contact
 
@@ -564,15 +711,15 @@ Web: **https://www.erinkataxi.sk/**
 
 ## Visible build identifier
 
-Both SK and EN pages display a small deployment identifier in the bottom-right corner of the footer:
+All four SK and EN pages display the same build identifier in the footer. The previous Taxi build was `v3.1.2 • build 2026-09-14.1`.
 
-`v3.1.2 • build 2026-09-14.1`
+`v3.2.0 • build 2026-12-30.5`
 
 The release version may remain unchanged while the build suffix is incremented for test deployments. This makes it easy to confirm which GitHub Pages deployment is currently loaded, including on cached mobile browsers.
 
 ### Static asset cache-busting
 
-Build `build 2026-09-11.3` uses explicit version query strings for the shared JavaScript files:
+The shared Taxi scripts have used versioned URLs since build `2026-09-11.3`. The following example is from Taxi v3.1.2.
 
 ```html
 <script src="availability.js?v=3.1.2-20260914.1"></script>
@@ -583,9 +730,9 @@ Build `build 2026-09-11.3` uses explicit version query strings for the shared Ja
 
 The English page uses the same version with `../` paths.
 
-This prevents browsers and intermediary caches from continuing to use an older JavaScript file after a GitHub Pages deployment. The visible footer build identifier and the JavaScript asset version should be bumped together for each test deployment.
+Versioned URLs help browsers and intermediary caches fetch changed files after a GitHub Pages deployment. Update the footer on all pages for each build and change the query string of each modified asset wherever it is referenced. Unchanged assets may retain their existing query strings.
 
-Current availability priority remains:
+### Taxi availability priority
 
 1. concrete busy interval from the main Google Calendar -> conflict
 2. private Extra availability interval -> clear
@@ -746,3 +893,33 @@ Focused maintenance release based on v3.1.1 build 2026-09-14.8.
 - Web Share
 - sticky Call / SMS actions
 - SK / EN page structure
+
+## v3.2.0 – Erinka Transport & moving services
+
+### Build 2026-12-30.5
+
+### Added
+
+- Slovak and English Transport pages at `/stahovanie/` and `/en/moving/`.
+- Shared photo navigation with one clickable photo and caption per service, visible keyboard focus and a muted alternative photo.
+- A dedicated Transport enquiry for deliveries, moving, bulky items and towing, with vehicle selection, loaded trailer weight and optional help.
+- A full-duration calendar check with separate outcomes for free periods, conflicts and manual verification.
+- SMS and email previews with service-specific wording in both languages.
+- Individual quotes for trailer transport and a separate rental van option.
+- Four printable documents, including repeatable inventory sheets for larger consignments.
+
+### Changed
+
+- Added service selection below the header on both existing Taxi pages. Taxi remains the default landing page.
+- Adapted the Transport header and text wrapping for small screens in both languages.
+- Extended canonical links, language alternatives and the sitemap to cover both services.
+
+### Operational impact
+
+The driver manages confirmed rides and transport jobs in one calendar. Each service has its own request workflow. A Transport enquiry leaves the calendar unchanged until the driver records the agreed job.
+
+### Unchanged
+
+- Taxi URLs, passenger booking workflow, pricing, equipment selection and live status
+- Existing `availability.js`, `booking-check.js`, `status.js` and `reviews.js` file contents
+- Taxi PDFs, contact card, custom domain and original hosting structure
